@@ -1,4 +1,4 @@
-## 快速体检，运行springcloud-sample（ 使用者JDK必须为1.8）
+## 快速体检，运行[springcloud-sample](https://github.com/yu199195/happylifeplat-transaction/tree/master/happylifeplat-transaction-tx-sample/happylifeplat-transaction-tx-springcloud-sample)（ 使用者JDK必须为1.8）
   ##### 步揍一：
     配置txManaager, 修改application.properties中你自己的redis配置    
     启动TxManagerApplication
