@@ -1,10 +1,11 @@
   #### TxManager配置详解
-  *  application.properties 主要是配置tmManager的http服务端口，redis信息,netty相关信息
+   *  application.properties 主要是配置tmManager的http服务端口，redis信息,netty相关信息
       注意：因为现在tmManager 是自己向自己注册，所以http端口（server.port）应该要与eureka的端口一致。
-        ```
-         server.port=8761   txManager  的http端口
+         ```
+        server.port=8761   txManager  的http端口
          tx.manager.netty.port=9998  对业务方提供的TCP 端口。
          tx.manager.netty.serialize=kryo  netty 序列化方式，注意应该要与业务方的序列化方式一致。
+
          ```
 
 
