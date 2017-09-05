@@ -25,7 +25,7 @@
   *   依次启动AliPayApplication，WechatApplication ,PayApplication
   *   发起pay模块中的rest请求
        ```
-       http://pay的ip:port/pay/orderPay 可以看到三个数据库均插入数据
-       http://pay的ip:port/pay/aliPayFail 当alipay支付异常的时候，pay表的数据不会新增 alipay表不会新增 wechat表不会新增
+       http://pay的ip:port/pay-service/pay/orderPay 可以看到三个数据库均插入数据
+       http://pay的ip:port/pay-service/pay/aliPayFail 当alipay支付异常的时候，pay表的数据不会新增 alipay表不会新增 wechat表不会新增
        具体的请看项目中代码和描述
       ```
