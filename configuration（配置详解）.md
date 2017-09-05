@@ -41,7 +41,7 @@
                <property name="url"
                          value="jdbc:mysql://192.168.1.78:3306/order?useUnicode=true&amp;characterEncoding=utf8"/>
                <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
-               <property name="password" value="Wgj@555888"/>
+               <property name="password" value="password"/>
                <property name="username" value="xiaoyu"/>
            </bean>
        </property>
@@ -80,7 +80,7 @@
                           value="jdbc:mysql://192.168.1.78:3306/order?useUnicode=true&amp;characterEncoding=utf8"/>
                 <!--数据库驱动名称 -->          
                 <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
-                <property name="password" value="Wgj@555888"/>
+                <property name="password" value="1234567"/>
                 <property name="username" value="xiaoyu"/>
             </bean>
         </property>
