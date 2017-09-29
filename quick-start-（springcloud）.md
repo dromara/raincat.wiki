@@ -23,9 +23,4 @@
   *   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，最好与模块数据库一致  
   *   在需要做分布式事务的接口上加上注解  @TxTransaction （sample已经加上）
   *   依次启动AliPayApplication，WechatApplication ,PayApplication
-  *   发起pay模块中的rest请求
-       ```
-       http://pay的ip:port/pay-service/pay/orderPay 可以看到三个数据库均插入数据
-       http://pay的ip:port/pay-service/pay/aliPayFail 当alipay支付异常的时候，pay表的数据不会新增 alipay表不会新增 wechat表不会新增
-       具体的请看项目中代码和描述
-      ```
+  *   访问http://localhost:8881/pay-service/swagger-ui.html 进行体验测试
