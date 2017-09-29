@@ -18,9 +18,4 @@
 5.   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，最好与模块数据库一致
 6.   在需要做分布式事务的接口上加上注解  @TxTransaction （sample已经加上）
 7.   依次启动order模块，stock 模块 ,consume模块
-8.   发起consume模块中的rest请求
-     ```
-     http://consume的ip:port/consume/order/save 可以看到三个数据库均插入数据
-     http://consume的ip:port/consume/order/orderFail 此时t_test 表不会新增数据 order表不会新增数据 stock则不执行
-     具体的请看demo中代码和描述
-     ```
+8.   访问http://192.168.1.73:8888/swagger-ui.html 进行测试体验
