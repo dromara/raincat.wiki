@@ -19,6 +19,7 @@
    <context:component-scan base-package="com.happylifeplat.transaction.*"/>
    <!--启动类属性配置-->
    <bean id="txTransactionBootstrap" class="com.happylifeplat.transaction.core.bootstrap.TxTransactionBootstrap">
+       <!--这里的url是txMangager的ip+端口-->
        <property name="txManagerUrl" value="http://192.168.1.66:8761"/>
        <property name="serializer" value="kryo"/>
        <property name="nettySerializer" value="kryo"/>
