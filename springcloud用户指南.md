@@ -4,7 +4,7 @@
 * 配置并且启动txManager,在aoolication.properties修改你的服务端口，redis配置，具体可以参考[配置详解](https://github.com/yu199195/happylifeplat-transaction/wiki/configuration%EF%BC%88%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3%EF%BC%89)
 
 * 在你的springcloud服务端添加jar包，并在需要参与分布式事务的方法上添加 @TxTransaction注解
-```
+```java
 <dependency>
     <groupId>com.happylifeplat.transaction</groupId>
     <artifactId>happylifeplat-transaction-tx-springcloud</artifactId>
@@ -12,7 +12,7 @@
 ```
 
 * 配置applicationContext.xml,如下所示，如有其他问题可以参考[配置详解](https://github.com/yu199195/happylifeplat-transaction/wiki/configuration%EF%BC%88%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3%EF%BC%89)
-```
+```xml
 <!-- Aspect 切面配置，是否开启AOP切面-->
    <aop:aspectj-autoproxy expose-proxy="true"/>
    <!--扫描分布式事务的包-->
