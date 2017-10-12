@@ -1,7 +1,7 @@
   #### TxManager配置详解
    *  application.properties 主要是配置tmManager的http服务端口，redis信息,netty相关信息
       注意：因为现在tmManager 是自己向自己注册，所以http端口（server.port）应该要与eureka的端口一致。
-         ```
+         ``` java
         server.port=8761   txManager  的http端口
          tx.manager.netty.port=9998  对业务方提供的TCP 端口。
          tx.manager.netty.serialize=kryo  netty 序列化方式，注意应该要与业务方的序列化方式一致。
@@ -23,7 +23,7 @@
   @TxTransaction  该注解为分布式事务的切面（AOP point），如果业务方的service服务需要参与分布式事务，则需要加上此注解
  ```
  ######  applicationContext.xml 详解：
-```
+```xml
    <!-- Aspect 切面配置，是否开启AOP切面-->
    <aop:aspectj-autoproxy expose-proxy="true"/>
    <!--扫描分布式事务的包-->
@@ -49,7 +49,7 @@
 
 ```
 ###### TxTransactionBootstrap 详解（具体参见com.happylifeplat.transaction.core.config.TxConfig）：
-```
+``` xml
    <!--这里配置的TxManager http请求的IP:PORT (如果TxManager有改动，这里要跟着改动)-->
    <property name="txManagerUrl" value="http://192.168.1.66:8761"/>
 
@@ -70,7 +70,7 @@
 ###### 本地数据保存配置与详解(spi扩展支持db，redis，zookeeper，mongodb，file),详情配置请参照sample工程:
 1. 本地数据存储为数据库（数据库支持mysql，oracle ，sqlServer），当业务模块为集群时，推荐使用
    会自动创建表，表名称为 tx_transaction_模块名称（applicationName）
-```      
+```  xml 
         <!--配置补偿类型为db-->
         <property name="compensationCacheType" value="db"/>
         <property name="txDbConfig">
@@ -86,7 +86,7 @@
         </property>
 ```
 2. 本地数据存储为redis，当业务模块为集群时，推荐使用。（更多配置请参考 com.happylifeplat.transaction.core.config.TxRedisConfig）
-```  
+``` xml 
      <!--配置补偿类型为reids-->
      <property name="compensationCacheType" value="redis"/>
      <property name="txRedisConfig">
@@ -102,7 +102,7 @@
 ```
 
 3. 本地数据存储为zookeeper，当业务模块为集群时，推荐使用
-```  
+```  xml
       <!--配置补偿类型为zookeeper-->
       <property name="compensationCacheType" value="zookeeper"/>
       <property name="txZookeeperConfig">
@@ -118,7 +118,7 @@
 ```
 4. 本地数据存储为mongodb，当业务模块为单节点时，可以使用。会自动创建集合，集合名称为 tx_transaction_模块名称（applicationName）
    这里mongdb连接方式采用3.4.0版本推荐使用的Sha1,不是CR模式，同时mongdb应该开启权限认证，使用者需要注意
-```  
+```  xml
         <!--配置补偿类型为mongodb-->
         <property name="compensationCacheType" value="mongodb"/>
          <property name="txMongoConfig">
@@ -135,7 +135,7 @@
         </property>
 ```
 5. 本地数据存储为file，当业务模块为单节点时，可以使用。创建的文件名称TX_  +  prefix配置 + 模块名称
-```  
+``` xml 
       <!--配置补偿类型为file-->
       <property name="compensationCacheType" value="file"/>
       <property name="txFileConfig">
