@@ -6,16 +6,10 @@
 
   #### 步揍二：
   *  引入依赖包（sample已经引入）
-      ```
-      <dependency>
+      ```java
+         <dependency>
              <groupId>com.happylifeplat.transaction</groupId>
              <artifactId>happylifeplat-transaction-tx-springcloud</artifactId>
-             <exclusions>
-                 <exclusion>
-                     <groupId>org.mongodb</groupId>
-                     <artifactId>mongo-java-driver</artifactId>
-                 </exclusion>
-             </exclusions>
          </dependency>
       ```
   *   执行 happylifeplat-transaction-tx-springcloud-sample 工程  sql文件 springcloud-sample.sql
