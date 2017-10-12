@@ -6,7 +6,7 @@
 
 #### 步揍二：
 1.  引入依赖包（sample已经引入）
-    ```
+    ```java
     <dependency>
           <groupId>com.happylifeplat.transaction</groupId>
           <artifactId>happylifeplat-transaction-tx-dubbo</artifactId>
