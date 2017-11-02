@@ -69,7 +69,7 @@
 ```
 ###### 本地数据保存配置与详解(spi扩展支持db，redis，zookeeper，mongodb，file),详情配置请参照sample工程:
 1. 本地数据存储为数据库（数据库支持mysql，oracle ，sqlServer），当业务模块为集群时，推荐使用
-   会自动创建表，表名称为 tx_transaction_模块名称（applicationName）
+   会自动创建表，表名称为 tx_transaction_模块名称（applicationName）,每个模块配置成一样的补偿方式，如果是用db进行存储，请使用同一个库来存储。
 ```  xml 
         <!--配置补偿类型为db-->
         <property name="compensationCacheType" value="db"/>
