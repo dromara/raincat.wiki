@@ -15,7 +15,7 @@
 2.   执行 happylifeplat-transaction-tx-dubbo-sample 工程  sql文件 dubbo-sample.sql
 3.   在每个工程下的application.yml 中配置您的数据库连接(只需要改ip和端口)
 4.   在工程下的spring-dubbo.xml 中配置您的zookeeper注册中心
-5.   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，最好与模块数据库一致
+5.   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，提供单独的库来存储。
 6.   在需要做分布式事务的接口上加上注解  @TxTransaction （sample已经加上）
 7.   依次启动order模块，stock 模块 ,consume模块
 8.   访问http://192.168.1.73:8888/swagger-ui.html 进行测试体验
