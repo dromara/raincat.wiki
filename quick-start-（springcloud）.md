@@ -14,7 +14,7 @@
       ```
   *   执行 happylifeplat-transaction-tx-springcloud-sample 工程  sql文件 springcloud-sample.sql
   *   在每个工程下 application.yml 中配置您的数据库连接(只需要改ip和端口)
-  *   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，最好与模块数据库一致  
+  *   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，提供单独的数据库来存储。 
   *   在需要做分布式事务的接口上加上注解  @TxTransaction （sample已经加上）
   *   依次启动AliPayApplication，WechatApplication ,PayApplication
   *   访问http://localhost:8881/pay-service/swagger-ui.html 进行体验测试
