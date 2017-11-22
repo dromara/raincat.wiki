@@ -14,7 +14,7 @@ maven clean install
 
 * 使用你的开发工具打开项目，比如idea Eclipse
 
-### 步揍一：  配置并且启动transaction-admin
+### 步骤一：  配置并且启动transaction-admin
 * 在项目中的application.properties文件中，修改您的服务端口，redis配置等配置:
 
 ```java
@@ -100,7 +100,7 @@ recover.zookeeper.sessionTimeOut=200000
 * 关于 tx.admin 等配置。 这里就是管理后台登录的用户与密码，用户可以进行自定义更改。
 
 
-### 步揍二：修改 index.html
+### 步骤二：修改 index.html
 
 ```html
 <!--href 修改成你的ip 端口-->
