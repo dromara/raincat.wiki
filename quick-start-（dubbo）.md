@@ -1,10 +1,10 @@
   ### 快速体检，运行[dubbo-sample](https://github.com/yu199195/happylifeplat-transaction/tree/master/happylifeplat-transaction-tx-sample/happylifeplat-transaction-tx-dubbo-sample)（ 使用者JDK必须为1.8）
-##### 步揍一：
+##### 步骤一：
   配置txManaager, 修改application.properties中你自己的redis配置    
   启动TxManagerApplication
 #####   注意：如果需要修改服务端口，则应该保证与eureka:client:serviceUrl:defaultZone中的端口一致
 
-#### 步揍二：
+#### 步骤二：
 1.  引入依赖包（sample已经引入）
     ```java
     <dependency>
