@@ -27,9 +27,9 @@
    <!-- Aspect 切面配置，是否开启AOP切面-->
    <aop:aspectj-autoproxy expose-proxy="true"/>
    <!--扫描分布式事务的包-->
-   <context:component-scan base-package="com.happylifeplat.transaction.*"/>
+   <context:component-scan base-package="com.raincat.*"/>
    <!--启动类属性配置-->
-   <bean id="txTransactionBootstrap" class="com.happylifeplat.transaction.core.bootstrap.TxTransactionBootstrap">
+   <bean id="txTransactionBootstrap" class="com.raincat.core.bootstrap.TxTransactionBootstrap">
        <property name="txManagerUrl" value="http://192.168.1.66:8761"/>
        <property name="serializer" value="kryo"/>
        <property name="nettySerializer" value="kryo"/>
@@ -37,7 +37,7 @@
        <property name="compensation" value="true"/>
        <property name="compensationCacheType" value="db"/>
        <property name="txDbConfig">
-           <bean class="com.happylifeplat.transaction.core.config.TxDbConfig">
+           <bean class="com.raincat.common.config.TxDbConfig">
                <property name="url"
                          value="jdbc:mysql://192.168.1.78:3306/order?useUnicode=true&amp;characterEncoding=utf8"/>
                <property name="driverClassName" value="com.mysql.jdbc.Driver"/>
@@ -48,7 +48,7 @@
    </bean>
 
 ```
-###### TxTransactionBootstrap 详解（具体参见com.happylifeplat.transaction.core.config.TxConfig）：
+###### TxTransactionBootstrap 详解（具体参见com.raincat.core.config.TxConfig）：
 ``` xml
    <!--这里配置的TxManager http请求的IP:PORT (如果TxManager有改动，这里要跟着改动)-->
    <property name="txManagerUrl" value="http://192.168.1.66:8761"/>
@@ -74,7 +74,7 @@
         <!--配置补偿类型为db-->
         <property name="compensationCacheType" value="db"/>
         <property name="txDbConfig">
-            <bean class="com.happylifeplat.transaction.core.config.TxDbConfig">
+            <bean class="com.raincat.common.config.TxDbConfig">
                 <!--数据库url-->
                 <property name="url"
                           value="jdbc:mysql://192.168.1.78:3306/order?useUnicode=true&amp;characterEncoding=utf8"/>
@@ -90,7 +90,7 @@
      <!--配置补偿类型为reids-->
      <property name="compensationCacheType" value="redis"/>
      <property name="txRedisConfig">
-        <bean class="com.happylifeplat.transaction.core.config.TxRedisConfig">
+        <bean class="com.raincat.common.config.TxRedisConfig">
           <!--redis host-->
           <property name="hostName"  value="192.168.1.78"/>
           <!--redis port-->
@@ -106,7 +106,7 @@
       <!--配置补偿类型为zookeeper-->
       <property name="compensationCacheType" value="zookeeper"/>
       <property name="txZookeeperConfig">
-          <bean class="com.happylifeplat.transaction.core.config.TxZookeeperConfig">
+          <bean class="com.raincat.common.config.TxZookeeperConfig">
               <!--zookeeper host：port-->
               <property name="host"  value="192.168.1.66:2181"/>
               <!--zookeeper  session过期时间-->
@@ -122,7 +122,7 @@
         <!--配置补偿类型为mongodb-->
         <property name="compensationCacheType" value="mongodb"/>
          <property name="txMongoConfig">
-            <bean class="com.happylifeplat.transaction.core.config.TxMongoConfig">
+            <bean class="com.raincat.common.config.TxMongoConfig">
                 <!--mongodb url-->
                 <property name="mongoDbUrl"  value="192.168.1.78:27017"/>
                 <!--mongodb 数据库-->
@@ -139,7 +139,7 @@
       <!--配置补偿类型为file-->
       <property name="compensationCacheType" value="file"/>
       <property name="txFileConfig">
-             <bean class="com.happylifeplat.transaction.core.config.TxFileConfig">
+             <bean class="com.raincat.common.config.TxFileConfig">
                  <!--指定文件路径（可填可不填，不填时候，默认就是当前项目所在的路径）-->
                  <property name="path"  value=""/>
                  <!--指定文件前缀，生成文件名称-->
