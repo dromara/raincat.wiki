@@ -1,4 +1,4 @@
-## 快速体检，运行[springcloud-sample](https://github.com/yu199195/happylifeplat-transaction/tree/master/happylifeplat-transaction-tx-sample/happylifeplat-transaction-tx-springcloud-sample)（ 使用者JDK必须为1.8）
+## 快速体检，运行[springcloud-sample](https://github.com/yu199195/Raincat/tree/master/raincat-sample/raincat-springcloud-sample)（ 使用者JDK必须为1.8）
   ##### 步骤一：
     配置txManaager, 修改application.properties中你自己的redis配置    
     启动TxManagerApplication
@@ -8,11 +8,12 @@
   *  引入依赖包（sample已经引入）
       ```java
          <dependency>
-             <groupId>com.happylifeplat.transaction</groupId>
-             <artifactId>happylifeplat-transaction-tx-springcloud</artifactId>
+             <groupId>com.raincat</groupId>
+             <artifactId>raincat-springcloud</artifactId>
+             <version>${your.version}</version>
          </dependency>
       ```
-  *   执行 happylifeplat-transaction-tx-springcloud-sample 工程  sql文件 springcloud-sample.sql
+  *   执行 raincat-springcloud-sample 工程  sql文件 springcloud-sample.sql
   *   在每个工程下 application.yml 中配置您的数据库连接(只需要改ip和端口)
   *   在每个工程下 applicationContext.xml中的TxDbConfig 配置您的补偿数据库连接，提供单独的数据库来存储。 
   *   在需要做分布式事务的接口上加上注解  @TxTransaction （sample已经加上）
